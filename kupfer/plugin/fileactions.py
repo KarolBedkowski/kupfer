@@ -36,7 +36,7 @@ def _good_destination(dpath, spath):
     if not os.access(dpath, os.R_OK | os.W_OK | os.X_OK):
         return False
 
-    cpfx = os_path.commonprefix((spath, dpath))
+    cpfx = os_path.commonpath((spath, dpath))
     return not (os_path.samefile(dpath, spath) or cpfx == spath)
 
 

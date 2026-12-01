@@ -184,7 +184,7 @@ def _good_destination(dpath: str, spath: str) -> bool:
 
     spath = os.path.normpath(spath)
     dpath = os.path.normpath(dpath)
-    cpfx = os.path.commonprefix((spath, dpath))
+    cpfx = os.path.commonpath((spath, dpath))
     return not os.path.samefile(dpath, spath) and cpfx != spath
 
 
