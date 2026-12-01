@@ -6,6 +6,7 @@ __author__ = "Ulrik Sverdrup <ulrik.sverdrup@gmail.com>"
 
 import os
 import pwd
+import subprocess
 import typing as ty
 from pathlib import Path
 
@@ -24,8 +25,7 @@ def screen_sessions_infos():
     Yield tuples of pid, name, time, status
     for running screen sessions
     """
-    with os.popen("screen -list") as pipe:
-        output = pipe.read()
+    output = subprocess.getoutput("screen -list")
 
     for line in output.splitlines():
         fields = line.split("\t")

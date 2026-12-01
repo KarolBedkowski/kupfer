@@ -13,6 +13,7 @@ __author__ = "Karol Będkowski"
 
 import datetime
 import os
+import subprocess
 import typing as ty
 
 from kupfer import launch, plugin_support
@@ -71,16 +72,17 @@ def tmux_sessions(
         return
 
     # fallback
-    cmd = (
-        "tmux list-sessions -F "
-        "'#{session_id}\t#{session_name}\t"
-        "#{session_attached}\t#{session_created}'"
-    )
+    cmd = [
+        "tmux", "list-sessions", "-F",
+        ("'#{session_id}\t#{session_name}\t"
+        "#{session_attached}\t#{session_created}'"),
+    ]
     if session_id is not None:
-        cmd += f" -f '#{{m:{session_id},#{{session_id}}}}'"
+        cmd.extend(("-f", f"'#{{m:{session_id},#{{session_id}}}}'"))
 
-    with os.popen(cmd) as pipe:
-        output = pipe.read()
+    with subprocess.Popen(cmd, stdout=subprocess.PIPE, encoding="UTF-8") as pipe:
+        assert pipe.stdout
+        output = pipe.stdout.read()
 
     for line in output.splitlines():
         yield line.split("\t")
@@ -164,8 +166,11 @@ class TmuxpWorkspacesSource(Source, FilesystemWatchMixin):
         self.stop_monitor_fs_changes(self._monitor_token)
 
     def get_items(self):
-        with os.popen("tmuxp ls") as pipe:
-            output = pipe.read()
+        with subprocess.Popen(
+            ["tmux", "ls"], stdout=subprocess.PIPE, encoding="UTF-8"
+        ) as pipe:
+            assert pipe.stdout
+            output = pipe.stdout.read()
 
         for line in output.splitlines():
             if line := line.strip():

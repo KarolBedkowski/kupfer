@@ -9,6 +9,7 @@ __author__ = "Karol Będkowski <karol.bedkowski@gmail.com>"
 __version__ = "2018-10-21"
 
 import os
+import subprocess
 from pathlib import Path
 from xml.dom import minidom
 
@@ -43,10 +44,12 @@ def get_machine_state(vm_uuid):
     state = vbox_const.VM_STATE_POWEROFF
     try:
         str_state = "poweroff"
-        with os.popen(
-            f"VBoxManage showvminfo {vm_uuid} --machinereadable"
+        with subprocess.Popen(
+            ["VBoxManage", "showvminfo", vm_uuid, "--machinereadable"],
+            stdout=subprocess.PIPE, encoding="UTF-8"
         ) as pinfo:
-            for line in pinfo:
+            assert pinfo.stdout
+            for line in pinfo.stdout.readlines():
                 if line.startswith('VMState="'):
                     str_state = line.strip()[9:-1]
                     break
