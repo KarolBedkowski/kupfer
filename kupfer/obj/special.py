@@ -34,7 +34,7 @@ class PleaseConfigureLeaf(RunnableLeaf):
     description = _("Plugin %s is not configured")
 
     def __init__(self, plugin_id: str, plugin_name: str) -> None:
-        plugin_id = plugin_id.split(".")[-1]
+        plugin_id = plugin_id.rpartition(".")[2]
         RunnableLeaf.__init__(self, plugin_id, self.message)
         self.plugin_name = plugin_name
 

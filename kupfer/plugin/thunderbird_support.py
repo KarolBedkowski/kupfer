@@ -75,8 +75,7 @@ class _Table:
         return f"Table {self.tableid!r}: {self.rows!r}"
 
     def add_cell(self, rowid: str, col: str, atom: str) -> None:
-        if ":" in rowid:
-            rowid = rowid.split(":")[0]
+        rowid, _, _ = rowid.partition(":")
 
         row = self.rows.get(rowid)
         if not row:
@@ -85,8 +84,7 @@ class _Table:
         row[col] = _unescape_data(atom)
 
     def del_row(self, rowid: str) -> None:
-        if ":" in rowid:
-            rowid = rowid.split(":")[0]
+        rowid, _, _ = rowid.partition(":")
 
         if rowid in self.rows:
             del self.rows[rowid]

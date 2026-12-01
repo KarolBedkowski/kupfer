@@ -304,7 +304,7 @@ def _import_plugin_true(name: str) -> PluginModule | None:
 def _staged_import(
     name: str,
     import_hook: ty.Callable[[tuple[str, ...]], PluginModule | None],
-) -> PluginModule | None | ty.Any:
+) -> PluginModule | ty.Any | None:
     """Import plugin @name using @import_hook"""
     # FIXME: ty.Any because typeguard
     try:
@@ -532,4 +532,4 @@ def get_plugin_name(modulename: str) -> str:
     if name:
         return name
 
-    return modulename.split(".")[-1]
+    return modulename.rpartition(".")[2]
