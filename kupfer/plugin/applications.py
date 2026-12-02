@@ -480,6 +480,7 @@ class AppAdditionalAction(Action):
         yield _AppAction
 
     def object_source(self, for_item=None):
+        assert isinstance(for_item, AppLeaf)
         return _AppActionsSource(for_item)
 
     def valid_for_item(self, leaf: Leaf) -> bool:

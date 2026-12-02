@@ -131,7 +131,7 @@ class PeriodicRescanner(pretty.OutputMixin):
         start = time.monotonic()
         try:
             leaves = source.get_leaves(force_update=force_update) or ()
-            cnt = sum(1 for leaf in leaves)
+            cnt = sum(1 for _leaf in leaves)
             duration = time.monotonic() - start
             self.output_info(
                 f"scan {source}: {cnt} leaves in {duration:0.5f} s"
@@ -274,7 +274,7 @@ class SourceDataPickler(pretty.OutputMixin):
     def get_filename(cls, source: Source) -> str:
         """Return filename for @source"""
         assert hasattr(source, "config_save_name")
-        name = source.config_save_name()
+        name = source.config_save_name()  # ty: ignore[not-callable]
         filename = cls.name_template % (name, cls.format_version)
         filepath = config.save_config_file(filename)
         assert filepath
@@ -287,7 +287,7 @@ class SourceDataPickler(pretty.OutputMixin):
     def load_source(self, source: Source) -> None:
         if data := self._load_data(self.get_filename(source)):
             assert hasattr(source, "config_restore")
-            source.config_restore(data)
+            source.config_restore(data)  # ty: ignore[not-callable]
 
     def _load_data(self, pickle_file: str) -> ty.Any:
         try:
@@ -310,7 +310,7 @@ class SourceDataPickler(pretty.OutputMixin):
     def _save_data(self, pickle_file: str, source: Source) -> bool:
         sname = os.path.basename(pickle_file)
         assert hasattr(source, "config_save")
-        obj = source.config_save()
+        obj = source.config_save()  # ty: ignore[not-callable]
         try:
             data = pickle.dumps(obj, pickle.HIGHEST_PROTOCOL)
         except pickle.PickleError:

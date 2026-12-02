@@ -103,7 +103,7 @@ def _create_dbus_connection_mpris(obj_name, obj_path, activate=False):
             interface = dbus.Interface(obj, obj_name)
 
     except dbus.exceptions.DBusException as err:
-        pretty.print_debug(err)
+        pretty.print_debug(str(err))
 
     return interface
 

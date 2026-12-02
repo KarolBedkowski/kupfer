@@ -943,6 +943,7 @@ class PreferencesWindowController(pretty.OutputMixin):
                     multiline = True
                     box.attach(wid, 1, row, 1, 1)
 
+            assert wid
             wid.set_tooltip_text(tooltip)
 
             label_wid = widgets.new_label(

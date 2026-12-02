@@ -37,6 +37,7 @@ class AppendTo(Action):
         super().__init__(name or _("Append To..."))
 
     def activate(self, leaf, iobj=None, ctx=None):
+        assert iobj is not None
         with open(
             iobj.object, "a", encoding=kupferstring.get_encoding()
         ) as outfile:

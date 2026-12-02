@@ -172,7 +172,7 @@ class FilesystemWatchMixin:
                 __name__, "_on_directory_changed", file1.get_path()
             )
             assert hasattr(self, "mark_for_update")
-            self.mark_for_update()
+            self.mark_for_update()  # ty: ignore[not-callable]
 
     def _on_file_changed(
         self,
@@ -188,7 +188,7 @@ class FilesystemWatchMixin:
         ) and self.monitor_include_file(file1):
             pretty.print_debug(__name__, "_on_file_changed", file1.get_path())
             assert hasattr(self, "mark_for_update")
-            self.mark_for_update()
+            self.mark_for_update()  # ty: ignore[not-callable]
 
 
 def reverse_action(

@@ -75,6 +75,7 @@ class CreateNewDocument(Action):
         return True
 
     def activate(self, leaf, iobj=None, ctx=None):
+        assert iobj is not None
         destpath: str | None
         if iobj.object is not None:
             # Copy the template to destination directory

@@ -80,7 +80,7 @@ class FileLeaf(Leaf, TextRepresentation):
             return (
                 type(self) is type(other)
                 and str(self) == str(other)
-                and path.samefile(self.object, other.object)  # type: ignore
+                and path.samefile(self.object, other.object)
             )
         except OSError as exc:
             pretty.print_debug(__name__, exc)

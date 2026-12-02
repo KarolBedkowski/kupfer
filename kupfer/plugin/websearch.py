@@ -131,6 +131,9 @@ class SearchWithEngine(Action):
         Action.__init__(self, _("Search With..."))
 
     def activate(self, leaf, iobj=None, ctx=None):
+        if iobj is None:
+            return
+
         coding = iobj.object.get("InputEncoding")
         url = iobj.object["Url"]
         _do_search_engine(leaf.object, url, encoding=coding)
@@ -166,6 +169,8 @@ class SearchFor(Action):
         Action.__init__(self, _("Search For..."))
 
     def activate(self, leaf, iobj=None, ctx=None):
+        assert iobj is not None
+
         coding = leaf.object.get("InputEncoding")
         url = leaf.object["Url"]
         terms = iobj.object

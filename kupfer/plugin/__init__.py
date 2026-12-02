@@ -13,7 +13,7 @@ def _extend_path():
     __path__.extend(config.get_data_dirs("plugins"))
 
     # Add .zip files in plugins directories
-    for directory in __path__.copy():
+    for directory in list(__path__).copy():
         try:
             with os.scandir(directory) as entries:
                 if zipnames := [f for f in entries if f.name.endswith(".zip")]:

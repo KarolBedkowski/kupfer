@@ -53,7 +53,7 @@ class FavoritesSource(Source):
         assert isinstance(itm, Leaf)
 
         # ignore invalid objects
-        if hasattr(itm, "is_valid") and not itm.is_valid():
+        if hasattr(itm, "is_valid") and not itm.is_valid():  # ty: ignore[not-callable]
             return None
 
         if puid.is_reference(id_):

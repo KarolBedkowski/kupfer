@@ -181,7 +181,7 @@ class Leaf(KupferObject):
         return hash(str(self))
 
     def __eq__(self, other: object) -> bool:
-        return type(self) is type(other) and self.object == other.object  # type: ignore
+        return type(self) is type(other) and self.object == other.object
 
     def add_content(self, content: Source | None) -> None:
         """Register content source @content with Leaf"""
@@ -500,7 +500,7 @@ class Source(KupferObject, pretty.OutputMixin):
         if (
             (leaf_repr := self.get_leaf_repr())
             and (hasattr(leaf_repr, "is_valid"))
-            and not leaf_repr.is_valid()
+            and not leaf_repr.is_valid()  # ty: ignore[not-callable]
         ):
             return False, None
 

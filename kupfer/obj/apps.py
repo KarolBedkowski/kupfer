@@ -66,8 +66,10 @@ class AppLeafContentMixin:
         assert hasattr(cls, "appleaf_content_id")
         if isinstance(cls.appleaf_content_id, str):
             yield cls.appleaf_content_id
-        else:
+        elif isinstance(cls.appleaf_content_id, (tuple, list)):
             yield from cls.appleaf_content_id
+        else:
+            pretty.print_error(f"wrong type of appleaf_content_id in {cls!r}")
 
     @classmethod
     def __get_leaf_repr(cls) -> AppLeaf | None:
@@ -119,12 +121,14 @@ class AppLeaf(Leaf):
         self._init_path = init_path
         self._init_item_id = app_id and app_id + ".desktop"
         # finish will raise InvalidDataError on invalid item
-        self._finish(require_x, item)
+        obj = self._prepare_object(require_x, item)
         self.app_actions = app_actions
-        super().__init__(self.object, self.object.get_name())
+        super().__init__(obj, obj.get_name())
         self._add_aliases(load_extra_aliases)
 
     def _add_aliases(self, load_extra_aliases: bool) -> None:
+        assert self.object
+
         # find suitable alias
         # use package name: non-extension part of ID
         package_name = GLib.filename_display_basename(self.get_id())
@@ -180,14 +184,14 @@ class AppLeaf(Leaf):
 
     def __setstate__(self, state: dict[str, ty.Any]) -> None:
         vars(self).update(state)
-        self._finish()
+        self.object = self._prepare_object()
 
-    def _finish(
+    def _prepare_object(
         self,
         require_x: bool = False,
         item: Gio.DesktopAppInfo | None = None,
-    ) -> None:
-        """Try to set self.object from init's parameters"""
+    ) -> Gio.DesktopAppInfo:
+        """Try to set create object from init's parameters"""
         if not item:
             # Construct an AppInfo item from either path or item_id
             try:
@@ -211,21 +215,22 @@ class AppLeaf(Leaf):
                 )
                 raise InvalidDataError from exc
 
-        self.object = item
-        if not self.object:
+        if not item:
             raise InvalidDataError
+
+        return item
 
     def repr_key(self) -> ty.Any:
         return self.get_id()
 
     def launch(
         self,
-        files: ty.Iterable[Gio.File] = (),
-        paths: ty.Iterable[str] = (),
+        files: list[Gio.File] | None = None,
+        paths: list[str] | None = None,
         activate: bool = False,
         ctx: commandexec.ExecutionToken | None = None,
         work_dir: str | None = None,
-        uris: ty.Iterable[str] = (),
+        uris: list[str] | None = None,
     ) -> bool:
         """Launch the represented applications.
 

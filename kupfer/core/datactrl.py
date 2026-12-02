@@ -333,7 +333,7 @@ class DataController(GObject.GObject, pretty.OutputMixin):  # type:ignore
     def _insert_sources(
         self,
         plugin_id: str,
-        sources_: ty.Iterable[Source],
+        sources_: ty.Collection[Source],
         initialize: bool = True,
     ) -> None:
         """Insert `sources_` into catalog. `Initialize` when True, initialize

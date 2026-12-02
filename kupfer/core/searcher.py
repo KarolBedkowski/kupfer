@@ -35,7 +35,7 @@ def _valid_check(seq: ty.Iterable[Rankable]) -> ty.Iterable[Rankable]:
     """yield items of @seq that are valid"""
     for itm in seq:
         obj = itm.object
-        if (not hasattr(obj, "is_valid")) or obj.is_valid():
+        if (not hasattr(obj, "is_valid")) or obj.is_valid():  # ty: ignore[not-callable]
             yield itm
 
 
@@ -46,8 +46,6 @@ class Searcher:
     (*) As of this writing, the cache is used when the old key
     is a prefix of the search key.
     """
-
-
 
     def reset(self):
         pass
@@ -87,16 +85,13 @@ class Searcher:
             # Look in source cache for stored rankables
             if hasattr(src, "get_text_items"):
                 # TextSources
-                items = src.get_text_items(key)
+                items = src.get_text_items(key)  # ty: ignore[not-callable]
                 fixedrank = src.get_rank()  # type: ignore
             else:
                 # Source
                 items = src.get_leaves()
 
             rankables = search.make_rankables(item_check(items))
-
-            if not rankables:
-                continue
 
             if score:
                 if fixedrank:

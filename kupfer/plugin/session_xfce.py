@@ -121,7 +121,7 @@ def _load_whisher_favs() -> ty.Iterator[Leaf]:
         # ignore invalid objects
         if (
             (itm := puid.resolve_unique_id(id_))
-            and (not hasattr(itm, "is_valid") or itm.is_valid())
+            and (not hasattr(itm, "is_valid") or itm.is_valid())  # ty: ignore[not-callable]
             and isinstance(itm, Leaf)
         ):
             yield itm

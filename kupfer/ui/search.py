@@ -600,7 +600,7 @@ class Search(GObject.GObject, pretty.OutputMixin):  # type:ignore
         )
         self._model.icon_size = self._icon_size_small
 
-    def _read_icon_size(self, *args: ty.Any) -> None:
+    def _read_icon_size(self, *_args: ty.Any) -> None:
         setctl = settings.get_settings_controller()
         setctl.connect(
             "value-changed::appearance.icon_large_size",
@@ -977,7 +977,7 @@ class LeafSearch(Search):
             self._aux_info_str = "\N{BLACK LEFT-POINTING SMALL TRIANGLE} "
 
     def _get_aux_info(self, leaf: KupferObject) -> str:
-        if hasattr(leaf, "has_content") and leaf.has_content():
+        if hasattr(leaf, "has_content") and leaf.has_content():  # ty: ignore[not-callable]
             return self._aux_info_str
 
         return ""

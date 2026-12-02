@@ -150,7 +150,7 @@ class RetryDbusCalls(pretty.OutputMixin):
                     or exc.get_dbus_name()
                     != "org.freedesktop.DBus.Error.UnknownMethod"
                 ):
-                    return error_handler(exc)
+                    return error_handler(exc) if error_handler else None
 
                 self.output_debug("retrying", name, "because of", exc)
                 GLib.timeout_add(25 * x, make_call)

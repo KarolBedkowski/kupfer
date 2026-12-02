@@ -84,9 +84,9 @@ def application_id(
 # pylint: disable=too-many-arguments
 def launch_application(
     app_info: Gio.AppInfo,
-    files: ty.Iterable[Gio.File] = (),
-    uris: ty.Iterable[str] = (),
-    paths: ty.Iterable[str] = (),
+    files: list[Gio.File] | None,
+    uris: list[str] | None = None,
+    paths: list[str] | None = None,
     track: bool = True,
     activate: bool = True,
     desktop_file: str | None = None,
@@ -107,8 +107,8 @@ def launch_application(
     Raises `SpawnError` on failed program start.
     """
     assert app_info
-    assert not (bool(paths) and bool(uris)), (
-        "either paths or uris must be given: " + repr((paths, uris))
+    assert not (paths and uris), "either paths or uris must be given: " + repr(
+        (paths, uris)
     )
 
     svc = get_applications_matcher_service()
@@ -127,10 +127,9 @@ def launch_application(
 
         launch_callback = app_launch_callback
 
-    files = list(files)
+    files = list(files or [])
     if paths:
         files.extend(map(Gio.File.new_for_path, paths))
-
     if uris:
         files.extend(map(Gio.File.new_for_uri, uris))
 
@@ -178,7 +177,7 @@ class ApplicationsMatcherService(pretty.OutputMixin):
         self._load()
 
     @classmethod
-    def _get_wnck_screen_windows_stacked(cls) -> ty.Iterable["Wnck.Window"]:
+    def _get_wnck_screen_windows_stacked(cls) -> ty.Sequence["Wnck.Window"]:  # ty: ignore[missing-union-attribute]
         if _WAYLAND:
             return ()
 
@@ -202,7 +201,7 @@ class ApplicationsMatcherService(pretty.OutputMixin):
         # pretty-print register to debug
         if reg and pretty.DEBUG:
             self.output_debug("Learned the following applications")
-            items = "\n".join( f"  {k:<30} : {v}" for k, v in reg.items())
+            items = "\n".join(f"  {k:<30} : {v}" for k, v in reg.items())
             self.output_debug(f"\n{{\n{items}\n}}")
 
     def _on_finish(self, _sched: ty.Any) -> None:
@@ -228,7 +227,7 @@ class ApplicationsMatcherService(pretty.OutputMixin):
         )
         return True
 
-    def _store(self, app_id: str, window: "Wnck.Window") -> None:
+    def _store(self, app_id: str, window: "Wnck.Window") -> None:  # ty: ignore[missing-union-attribute]
         application = window.get_application()
         res_class = window.get_class_group().get_res_class()
         store_name = application.get_name()
@@ -245,7 +244,7 @@ class ApplicationsMatcherService(pretty.OutputMixin):
     def _has_match(self, app_id: str | None) -> bool:
         return app_id in self.register
 
-    def _is_match(self, app_id: str, window: "Wnck.Window") -> bool:
+    def _is_match(self, app_id: str, window: "Wnck.Window") -> bool:  # ty: ignore[missing-union-attribute]
         application = window.get_application()
         if not application:
             self.output_debug("no application for window", window)
@@ -315,13 +314,13 @@ class ApplicationsMatcherService(pretty.OutputMixin):
 
     def _get_application_windows(
         self, app_id: str
-    ) -> ty.Iterator["Wnck.Window"]:
+    ) -> ty.Iterator["Wnck.Window"]:  # ty: ignore[missing-union-attribute]
         for win in self._get_wnck_screen_windows_stacked():
             if (
                 win
                 and win.get_application()
                 and self._is_match(app_id, win)
-                and win.get_window_type() == Wnck.WindowType.NORMAL
+                and win.get_window_type() == Wnck.WindowType.NORMAL  # ty: ignore[missing-union-attribute]
             ):
                 yield win
 
@@ -334,17 +333,16 @@ class ApplicationsMatcherService(pretty.OutputMixin):
             return
 
         etime = uievents.current_event_time()
-        # if True, focus app's all windows on the same workspace
-        # if False, focus only one window (in cyclical manner)
-        focus_all = True
-        if focus_all:
-            self._to_front_application_style(application_windows, etime)
-            return
-
-        self._to_front_single(application_windows, etime)
+        # one of two options:
+        # 1. focus app's all windows on the same workspace
+        self._to_front_application_style(application_windows, etime)
+        # 2. focus only one window (in cyclical manner)
+        # self._to_front_single(application_windows, etime)
 
     def _to_front_application_style(
-        self, application_windows: list["Wnck.Window"], evttime: int
+        self,
+        application_windows: list["Wnck.Window"],  # ty: ignore[missing-union-attribute]
+        evttime: int,
     ) -> None:
         cur_screen = application_windows[0].get_screen()
         if not cur_screen:
@@ -408,27 +406,29 @@ class ApplicationsMatcherService(pretty.OutputMixin):
         self._focus_windows(focus_windows, evttime)
 
     def _visible_windows_workspace(
-        self, workspace: "Wnck.Workspace"
-    ) -> list["Wnck.Window"]:
+        self,
+        workspace: "Wnck.Workspace",  # ty: ignore[missing-union-attribute]
+    ) -> list["Wnck.Window"]:  # ty: ignore[missing-union-attribute]
         return [
             win
             for win in self._get_wnck_screen_windows_stacked()
             if (
                 win
-                and win.get_window_type() == Wnck.WindowType.NORMAL
+                and win.get_window_type() == Wnck.WindowType.NORMAL  # ty: ignore[missing-union-attribute]
                 and win.is_visible_on_workspace(workspace)
             )
         ]
 
     def _app_windows_on_workspaces(
-        self, application_windows: list["Wnck.Window"]
-    ) -> dict["Wnck.Workspace", list["Wnck.Window"]]:
+        self,
+        application_windows: list["Wnck.Window"],  # ty: ignore[missing-union-attribute]
+    ) -> dict["Wnck.Workspace", list["Wnck.Window"]]:  # ty: ignore[missing-union-attribute]
         # sort windows into "bins" by workspace
-        workspaces: dict[Wnck.Workspace, list[Wnck.Window]] = defaultdict(list)
+        workspaces: dict[Wnck.Workspace, list[Wnck.Window]] = defaultdict(list)  # ty: ignore[missing-union-attribute]
         for win in application_windows:
             if (
                 win
-                and win.get_window_type() == Wnck.WindowType.NORMAL
+                and win.get_window_type() == Wnck.WindowType.NORMAL  # ty: ignore[missing-union-attribute]
                 and (wspc := win.get_workspace())
             ):
                 workspaces[wspc].append(win)
@@ -436,7 +436,9 @@ class ApplicationsMatcherService(pretty.OutputMixin):
         return workspaces
 
     def _to_front_single(
-        self, application_windows: list["Wnck.Window"], evttime: int
+        self,
+        application_windows: list["Wnck.Window"],  # ty: ignore[missing-union-attribute]
+        evttime: int,
     ) -> None:
         # bring the first window to front
         for window in application_windows:
@@ -444,7 +446,9 @@ class ApplicationsMatcherService(pretty.OutputMixin):
             return
 
     def _focus_windows(
-        self, windows: list["Wnck.Window"], evttime: int
+        self,
+        windows: list["Wnck.Window"],  # ty: ignore[missing-union-attribute]
+        evttime: int,
     ) -> None:
         self.output_debug("_focus_windows", "windows", windows)
         for window in windows:
@@ -454,7 +458,7 @@ class ApplicationsMatcherService(pretty.OutputMixin):
                 if len(windows) == 1:
                     if (
                         not _WAYLAND
-                        and (screen := Wnck.Screen.get_default()) is not None
+                        and (screen := Wnck.Screen.get_default()) is not None  # ty: ignore[missing-union-attribute]
                     ):
                         screen.toggle_showing_desktop(True)
                 else:

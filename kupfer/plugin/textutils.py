@@ -89,7 +89,10 @@ class _ConvertAction(Action):
         return True
 
     def object_source(self, for_item=None):
-        return _ConvertersSource(self._get_converters, for_item)
+        if for_item:
+            return _ConvertersSource(self._get_converters, for_item)
+
+        return None
 
     def object_types(self):
         yield _Converter

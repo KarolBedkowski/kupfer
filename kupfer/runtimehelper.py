@@ -33,6 +33,7 @@ class AsyncFileResult:
 
     def _cancel(self, *_args: ty.Any) -> None:
         """Stop waiting for file."""
+        assert self.monitor
         self.monitor.disconnect(self.callback_id)
         self.monitor.cancel()
         self.monitor = None

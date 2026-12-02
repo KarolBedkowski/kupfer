@@ -206,7 +206,7 @@ class ActionExecutionContext(GObject.GObject, pretty.OutputMixin):  # type: igno
         self.last_command: CmdTuple | None = None
         self._last_executed_command: CmdTuple | None = None
         self.last_results: collections.deque[ty.Any] = collections.deque(
-            [], _MAX_LAST_RESULTS
+            maxlen=_MAX_LAST_RESULTS
         )
 
     @contextlib.contextmanager
@@ -284,7 +284,6 @@ class ActionExecutionContext(GObject.GObject, pretty.OutputMixin):  # type: igno
             exc_info = (type(exc_info), exc_info, None)
 
         _command_id, cmdtuple = token
-        assert exc_info
         assert cmdtuple
         self._do_error_conversion(cmdtuple, exc_info)
 
@@ -303,7 +302,7 @@ class ActionExecutionContext(GObject.GObject, pretty.OutputMixin):  # type: igno
         Desktop notification is always displayed when there is any result.
         """
         self.output_debug("Late result", result, "for", token)
-        assert token and token[1]
+        assert token[1]
         command_id, (_ign1, action, _ign2) = token  # type: ignore
         if result is None:
             raise ActionExecutionError(f"Late result from {action} was None")
@@ -595,7 +594,7 @@ def _activate_action_single(
     func: ActionActivateFunc = action.activate
     if ctx:
         # set context to action.activate call
-        func = partial(func, ctx=ctx)
+        func = partial(func, ctx=ctx)  # ty: ignore[invalid-assignment]
 
     if action.requires_object():
         return func(obj, iobj)
@@ -612,9 +611,9 @@ def _activate_action_multiple(
         iobjs = (None,) if iobj is None else get_leaf_members(iobj)
         return _activate_action_multiple_multiplied(objs, action, iobjs, ctx)
 
-    func: ActionActivateMultipleFunc = action.activate_multiple
+    func: ActionActivateMultipleFunc = action.activate_multiple  # ty: ignore[invalid-assignment]
     if ctx:
-        func = partial(func, ctx=ctx)
+        func = partial(func, ctx=ctx)  # ty: ignore[invalid-assignment]
 
     if action.requires_object():
         iobjs = (None,) if iobj is None else get_leaf_members(iobj)
@@ -651,7 +650,7 @@ def parse_action_result(action: Action, ret: ActionResult) -> ExecResult:
     if ret is ActionResultRefresh:
         return ExecResult.REFRESH
 
-    if not ret or (hasattr(ret, "is_valid") and not ret.is_valid()):
+    if not ret or (hasattr(ret, "is_valid") and not ret.is_valid()):  # ty: ignore[not-callable]
         return ExecResult.NONE
 
     # handle actions returning "new contexts"

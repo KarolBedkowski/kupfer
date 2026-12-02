@@ -47,6 +47,7 @@ class Scale(Action):
 
     def activate(self, leaf, iobj=None, ctx=None):
         assert iobj
+        assert ctx
         size = self._make_size(iobj.object)
         fpath = leaf.object
         dirname = os_path.dirname(fpath)

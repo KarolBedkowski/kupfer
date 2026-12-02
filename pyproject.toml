@@ -195,6 +195,24 @@ lint.ignore = [
 [tool.ruff.lint.per-file-ignores]
 "**/*_test.py" = ["ANN", "PTH", "DTZ", 'SLF001', "ARG", "PLR"]
 
+[tool.ruff.lint.pylint]
+max-positional-args = 10
+
+
 [tool.pytest]
 addopts = "--doctest-modules"
 collect_ignore_glob = ["contrib/*", "oldplugins/*"]
+
+
+[tool.ty.rules]
+import-not-found = "ignore"
+unused-type-ignore-comment = "ignore"
+missing-module-member = "ignore"
+possibly-missing-submodule = "ignore"
+unresolved-reference = "ignore"
+
+[tool.ty.src]
+exclude = [
+    "waflib/**",
+    "oldplugins/**",
+]

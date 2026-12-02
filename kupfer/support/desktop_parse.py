@@ -85,9 +85,9 @@ def _custom_shlex_split(
     quoted_shlex = {r"\`": "`", r"\$": "$"}
     output = (_two_part_unescaper(x, quoted_shlex) for x in lex_output)
     if isinstance(string, str):
-        return list(output)
+        return list(output)  # ty: ignore[invalid-explicit-return]
 
-    return list(map(str.encode, output))
+    return list(map(str.encode, output))  # ty: ignore[invalid-explicit-return]
 
 
 def _unescape(string: str) -> str:

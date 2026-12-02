@@ -182,7 +182,7 @@ def _browser_start(quiet: bool) -> None:
     # program name; propagated to WM_NAME, WM_CLASS
     GLib.set_prgname("kupfer")
 
-    if not Gdk.Screen.get_default():  #pylint: disable=no-value-for-parameter
+    if not Gdk.Screen.get_default():  # pylint: disable=no-value-for-parameter
         print("No Screen Found, Exiting...", file=sys.stderr)
         sys.exit(1)
 
@@ -202,7 +202,7 @@ def main() -> None:
     from kupfer.support import pretty
 
     if cli_opts.debug:
-        pretty.DEBUG = True
+        pretty.DEBUG = True  # ty: ignore[invalid-assignment]
         pretty.print_debug(
             __name__, "Version:", version.PACKAGE_NAME, version.VERSION
         )
@@ -212,7 +212,7 @@ def main() -> None:
             debug.install()
 
     # enable colors only on terminal
-    pretty.COLORS = sys.stdout.isatty() and not cli_opts.no_colors
+    pretty.COLORS = sys.stdout.isatty() and not cli_opts.no_colors  # ty: ignore[invalid-assignment]
 
     sys.excepthook = sys.__excepthook__
     _set_process_title()

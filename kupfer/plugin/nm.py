@@ -229,7 +229,10 @@ class Connect(Action):
         yield Connection
 
     def object_source(self, for_item=None):
-        return ConnectionsSource(for_item.object, for_item.name)
+        if for_item:
+            return ConnectionsSource(for_item.object, for_item.name)
+
+        return None
 
     def valid_for_item(self, leaf):
         return leaf.status() != _DEVICE_ACTIVATED
@@ -263,8 +266,8 @@ class ShowInfo(Action):
 
     def activate(self, leaf, iobj=None, ctx=None):
         assert ctx
-        conn_info = ""
-        props_info = ""
+        conn_info: str
+        props_info: str
         bus = dbus.SystemBus()
         try:
             interface = _create_dbus_connection_device(leaf.object, sbus=bus)

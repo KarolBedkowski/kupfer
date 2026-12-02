@@ -96,7 +96,7 @@ def iobjects_valid_for_action(
             for i in iobjs
             if isinstance(i, types)
             and all(
-                _valid_object(leaf, for_item=item)
+                _valid_object(leaf, for_item=item)  # ty: ignore[not-callable]
                 for leaf in get_leaf_members(i)
                 for item in get_leaf_members(for_item)
             )

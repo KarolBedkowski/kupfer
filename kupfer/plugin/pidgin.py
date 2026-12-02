@@ -71,7 +71,7 @@ def _create_dbus_connection(activate=False):
             interface = dbus.Interface(obj, _IFACE_NAME)
 
     except dbus.exceptions.DBusException as err:
-        pretty.print_debug(err)
+        pretty.print_debug(str(err))
 
     return interface
 

@@ -91,6 +91,7 @@ class ShortenLinks(Action):
         return True
 
     def activate(self, leaf, iobj=None, ctx=None):
+        assert iobj
         try:
             result = iobj.process(leaf.object)
         except ValueError as exc:
