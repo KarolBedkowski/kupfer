@@ -11,6 +11,7 @@ __author__ = "Horia V. Corcalciuc <h.v.corcalciuc@gmail.com>, US, KB"
 import subprocess
 import time
 import typing as ty
+from typing import TYPE_CHECKING
 
 import dbus
 
@@ -27,7 +28,7 @@ from kupfer.obj.apps import AppLeafContentMixin
 from kupfer.support import kupferstring, pretty, weaklib
 from kupfer.ui import uiutils
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 plugin_support.check_dbus_connection()

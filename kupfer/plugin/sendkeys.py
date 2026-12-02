@@ -4,15 +4,15 @@ __description__ = _("Send synthetic keyboard events using xautomation")
 __version__ = ""
 __author__ = ""
 
-import typing as ty
 from contextlib import suppress
+from typing import TYPE_CHECKING
 
 from gi.repository import Gdk, Gtk
 
 from kupfer import interface, launch
 from kupfer.obj import Action, Leaf, OperationError, TextLeaf
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 # delay for first keypress and all following

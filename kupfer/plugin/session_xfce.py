@@ -10,6 +10,7 @@ import typing as ty
 import xml.parsers
 from itertools import chain
 from pathlib import Path
+from typing import TYPE_CHECKING
 from xml.dom import minidom
 
 from kupfer import plugin_support, puid
@@ -18,7 +19,7 @@ from kupfer.obj import Leaf, Source
 from kupfer.plugin import session_support as support
 from kupfer.support import pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 __kupfer_settings__ = plugin_support.PluginSettings(

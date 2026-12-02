@@ -6,9 +6,9 @@ released under GNU General Public License v3 (or any later version),
 see the main program file, and COPYING for details.
 """
 
-import typing as ty
+from typing import TYPE_CHECKING
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 __all__ = (

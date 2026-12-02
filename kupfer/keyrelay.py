@@ -4,7 +4,7 @@ Kupfer process.
 """
 
 import os
-import typing as ty
+from typing import TYPE_CHECKING
 
 import dbus
 import gi
@@ -16,7 +16,7 @@ gi.require_version("Keybinder", "3.0")
 # pylint: disable=wrong-import-position
 from gi.repository import Gtk, Keybinder  # noqa:E402
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

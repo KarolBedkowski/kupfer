@@ -5,6 +5,7 @@ __version__ = "2023-05-01"
 __author__ = "US, KB"
 
 import typing as ty
+from typing import TYPE_CHECKING
 
 from gi.repository import Gio, GLib
 
@@ -14,7 +15,7 @@ from kupfer.obj import Action, FileLeaf, Leaf, OpenTerminal, Source
 from kupfer.obj.fileactions import Open
 from kupfer.ui import uiutils
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

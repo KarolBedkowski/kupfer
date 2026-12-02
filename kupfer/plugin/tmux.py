@@ -15,12 +15,13 @@ import datetime
 import os
 import subprocess
 import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer import launch, plugin_support
 from kupfer.obj import Action, Leaf, Source
 from kupfer.obj.helplib import FileMonitorToken, FilesystemWatchMixin
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 try:

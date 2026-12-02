@@ -10,14 +10,14 @@ __author__ = "KB"
 
 import json
 import time
-import typing as ty
 import urllib.request
+from typing import TYPE_CHECKING
 
 from kupfer import plugin_support
 from kupfer.obj import Action, OperationError, UrlLeaf
 from kupfer.ui import uiutils
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

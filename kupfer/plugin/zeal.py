@@ -15,15 +15,15 @@ __author__ = "Karol Będkowski"
 
 import json
 import os
-import typing as ty
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from kupfer import icons, launch, plugin_support
 from kupfer.obj import Action, Leaf, Source, TextLeaf
 from kupfer.obj.apps import AppLeafContentMixin
 from kupfer.obj.helplib import FilesystemWatchMixin, NonpersistentToken
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 plugin_support.check_command_available("zeal")

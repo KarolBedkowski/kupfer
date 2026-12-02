@@ -1,13 +1,13 @@
 __kupfer_actions__ = ("SaveToFile",)
 
 import os
-import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer.core import execfile
 from kupfer.obj import Action, FileLeaf, TextLeaf, TextSource
 from kupfer.obj.compose import ComposedLeaf
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

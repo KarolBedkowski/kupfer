@@ -4,14 +4,14 @@ __description__ = _("Create short aliases of long URLs")
 __version__ = "2017.1"
 __author__ = "Karol Będkowski <karol.bedkowski@gmail.com>, US"
 
-import typing as ty
 import urllib.parse
 import urllib.request
+from typing import TYPE_CHECKING
 
 from kupfer.obj import Action, Leaf, OperationError, Source, UrlLeaf
 from kupfer.support import pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

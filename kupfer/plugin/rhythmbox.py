@@ -26,6 +26,7 @@ import os
 import typing as ty
 from collections import defaultdict
 from hashlib import md5
+from typing import TYPE_CHECKING
 
 import dbus
 from gi.repository import Gio
@@ -46,7 +47,7 @@ from kupfer.obj.helplib import PicklingHelperMixin
 from kupfer.plugin import rhythmbox_support
 from kupfer.support import kupferstring, pretty, weaklib
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

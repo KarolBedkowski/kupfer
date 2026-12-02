@@ -5,14 +5,14 @@ __version__ = "2023-04-14"
 __author__ = "Ulrik, KB"
 
 import shutil
-import typing as ty
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 from kupfer import launch, plugin_support
 from kupfer.desktop_launch import SpawnError
 from kupfer.obj import Action, OperationError, TextLeaf
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

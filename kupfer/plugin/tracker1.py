@@ -13,8 +13,8 @@ __version__ = "2017.2"
 __author__ = "US"
 
 import os
-import typing as ty
 from contextlib import suppress
+from typing import TYPE_CHECKING
 from xml.etree.ElementTree import ElementTree
 
 import dbus
@@ -31,7 +31,7 @@ from kupfer.obj import (
 )
 from kupfer.support import pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 plugin_support.check_dbus_connection()

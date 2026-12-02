@@ -5,8 +5,8 @@ __description__ = _("Access trash contents")
 __version__ = "2017.2"
 __author__ = "Ulrik Sverdrup <ulrik.sverdrup@gmail.com>"
 
-import typing as ty
 from contextlib import suppress
+from typing import TYPE_CHECKING
 
 from gi.repository import Gio, GLib
 
@@ -23,7 +23,7 @@ from kupfer.obj.fileactions import Open
 from kupfer.support import pretty
 from kupfer.ui import uiutils
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
     from gettext import ngettext
 

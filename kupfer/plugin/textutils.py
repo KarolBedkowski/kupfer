@@ -22,6 +22,7 @@ import uuid
 import xml.dom.minidom
 from contextlib import suppress
 from functools import partial
+from typing import TYPE_CHECKING
 
 from kupfer import icons
 from kupfer.obj import (
@@ -34,7 +35,7 @@ from kupfer.obj import (
 )
 from kupfer.ui import getdata_dialog
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 TextConverter = ty.Callable[[str], ty.Optional[str]]

@@ -5,10 +5,10 @@ __description__ = _("Claws Mail Contacts and Actions")
 __version__ = "2018-10-07"
 __author__ = "Karol Będkowski <karol.bedkowski@gmail.com>"
 
-import typing as ty
 import xml
 import xml.parsers
 from pathlib import Path
+from typing import TYPE_CHECKING
 from xml.dom import minidom
 
 from kupfer import launch, plugin_support
@@ -18,7 +18,7 @@ from kupfer.obj.contacts import ContactLeaf, EmailContact, email_from_leaf
 from kupfer.obj.grouping import ToplevelGroupingSource
 from kupfer.obj.helplib import FilesystemWatchMixin
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

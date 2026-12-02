@@ -6,7 +6,7 @@ __version__ = "2017.1"
 __author__ = ""
 
 import os
-import typing as ty
+from typing import TYPE_CHECKING
 
 import dbus
 
@@ -15,7 +15,7 @@ from kupfer.obj import Action, FileLeaf, OperationError, RunnableLeaf, Source
 from kupfer.obj.apps import AppLeafContentMixin
 from kupfer.support import pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 plugin_support.check_dbus_connection()

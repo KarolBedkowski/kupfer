@@ -8,7 +8,7 @@ __description__ = _(
 __version__ = "2023.1"
 __author__ = "Ulrik, William Friesen, Karol Będkowski"
 
-import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer import plugin_support
 from kupfer.obj import Source, UrlLeaf
@@ -19,7 +19,7 @@ from kupfer.plugin._firefox_support import (
     get_librewolf_home_file,
 )
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

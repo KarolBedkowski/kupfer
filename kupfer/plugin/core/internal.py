@@ -1,9 +1,9 @@
-import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer.core import commandexec
 from kupfer.obj import Leaf, RunnableLeaf, Source
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 __kupfer_sources__ = ("KupferInterals", "CommandResults")

@@ -9,17 +9,17 @@ __version__ = "2017.1"
 __author__ = "Ulrik Sverdrup <ulrik.sverdrup@gmail.com>"
 
 import subprocess
-import typing as ty
 from contextlib import suppress
 
 # since "path" is a very generic name, you often forget..
 from os import path as os_path
+from typing import TYPE_CHECKING
 
 from kupfer import launch, plugin_support, runtimehelper
 from kupfer.obj import Action, FileLeaf, OperationError, TextLeaf
 from kupfer.support import fileutils, pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

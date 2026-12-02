@@ -1,6 +1,7 @@
 import contextlib
 import traceback
 import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer.core import plugins
 from kupfer.core.plugins import (
@@ -10,7 +11,7 @@ from kupfer.core.plugins import (
 )
 from kupfer.support import pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from kupfer.obj.base import Action, ActionGenerator, Source, TextSource
 
 __all__ = ("exception_guard", "load_plugin", "remove_plugin")

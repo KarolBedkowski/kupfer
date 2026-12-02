@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import itertools
 import typing as ty
+from typing import TYPE_CHECKING
 
 from gi.repository import GObject
 
@@ -19,7 +20,7 @@ from kupfer.obj import objects
 from kupfer.obj.base import Action, AnySource, KupferObject, Leaf, Source
 from kupfer.support import pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from kupfer.core.search import Rankable
 
 __all__ = (

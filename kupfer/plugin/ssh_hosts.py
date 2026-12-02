@@ -12,6 +12,7 @@ import itertools
 import os
 import typing as ty
 from contextlib import suppress
+from typing import TYPE_CHECKING
 
 from kupfer import icons, launch
 from kupfer.obj import Action, FileLeaf
@@ -25,7 +26,7 @@ from kupfer.obj.hosts import (
     HostLeaf,
 )
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

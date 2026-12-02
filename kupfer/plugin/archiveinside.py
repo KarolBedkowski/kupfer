@@ -21,12 +21,13 @@ import tarfile
 import typing as ty
 import zipfile
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from kupfer.obj import FileLeaf, Leaf, Source
 from kupfer.obj.filesrc import DirectorySource
 from kupfer.support import pretty, scheduler, types
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 # Limit this to archives of a couple of megabytes

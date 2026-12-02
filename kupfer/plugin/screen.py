@@ -7,14 +7,14 @@ __author__ = "Ulrik Sverdrup <ulrik.sverdrup@gmail.com>"
 import os
 import pwd
 import subprocess
-import typing as ty
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from kupfer import launch, plugin_support
 from kupfer.obj import Action, Leaf, Source
 from kupfer.obj.helplib import FilesystemWatchMixin
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 plugin_support.check_command_available("screen")

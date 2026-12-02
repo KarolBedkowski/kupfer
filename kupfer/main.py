@@ -6,8 +6,9 @@ import sys
 import typing as ty
 from contextlib import suppress
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 try:

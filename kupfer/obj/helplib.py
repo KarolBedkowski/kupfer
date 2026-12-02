@@ -10,12 +10,13 @@ from __future__ import annotations
 
 import typing as ty
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from gi.repository import Gio, GLib
 
 from kupfer.support import pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from kupfer.core import commandexec
     from kupfer.obj import base
 

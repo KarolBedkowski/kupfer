@@ -27,9 +27,9 @@ __description__ = ""
 __version__ = ""
 __author__ = "Quicksilver Authors. License: Apache 2.0"
 
-import typing as ty
+from typing import TYPE_CHECKING
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _  # noqa
 
 

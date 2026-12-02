@@ -8,8 +8,9 @@ from __future__ import annotations
 import sys
 import typing as ty
 import weakref
+from typing import TYPE_CHECKING
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gi.repository import GObject
 
 __all__ = (

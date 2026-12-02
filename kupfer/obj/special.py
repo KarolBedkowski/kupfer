@@ -8,12 +8,12 @@ see the main program file, and COPYING for details.
 
 from __future__ import annotations
 
-import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer.obj.objects import RunnableLeaf
 from kupfer.ui import preferences
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
     from kupfer.core import commandexec

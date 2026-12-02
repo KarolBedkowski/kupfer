@@ -17,7 +17,7 @@ __description__ = _("Thunderbird/Icedove Contacts and Actions")
 __version__ = "2017.2"
 __author__ = "Karol Będkowski <karol.bedkowski@gmail.com>, US"
 
-import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer import icons, launch, plugin_support
 from kupfer.obj import Action, FileLeaf, RunnableLeaf, TextLeaf, UrlLeaf
@@ -27,7 +27,7 @@ from kupfer.obj.grouping import ToplevelGroupingSource
 from kupfer.obj.helplib import FilesystemWatchMixin
 from kupfer.plugin import thunderbird_support as support
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

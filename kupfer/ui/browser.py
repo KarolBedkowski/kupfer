@@ -4,6 +4,7 @@ import signal
 import sys
 import typing as ty
 from contextlib import suppress
+from typing import TYPE_CHECKING
 
 import cairo
 from gi.repository import Gdk, GLib, Gtk
@@ -30,7 +31,7 @@ from kupfer.ui import (
 from kupfer.ui._support import text_direction_is_ltr
 from kupfer.ui.interface import Interface
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

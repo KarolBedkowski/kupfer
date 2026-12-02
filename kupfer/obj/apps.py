@@ -11,6 +11,7 @@ from __future__ import annotations
 import os
 import typing as ty
 from contextlib import suppress
+from typing import TYPE_CHECKING
 
 from gi.repository import Gio, GLib
 
@@ -21,7 +22,7 @@ from kupfer.obj.helplib import FilesystemWatchMixin, PicklingHelperMixin
 from kupfer.support import pretty
 from kupfer.version import DESKTOP_ID
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
     from kupfer.core import commandexec

@@ -9,13 +9,13 @@ __description__ = _("Search in Wikipedia")
 __version__ = "2017.1"
 __author__ = "US"
 
-import typing as ty
 import urllib.parse
+from typing import TYPE_CHECKING
 
 from kupfer import launch, plugin_support
 from kupfer.obj import Action, Leaf, Source, TextLeaf
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 __kupfer_settings__ = plugin_support.PluginSettings(

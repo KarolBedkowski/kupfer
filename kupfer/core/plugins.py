@@ -8,13 +8,14 @@ import traceback
 import types
 import typing as ty
 from enum import Enum
+from typing import TYPE_CHECKING
 
 from kupfer import icons
 from kupfer import plugin as kplugin
 from kupfer.core import settings
 from kupfer.support import pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
     from kupfer.support.types import ExecInfo

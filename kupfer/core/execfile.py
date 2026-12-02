@@ -3,6 +3,7 @@ import os
 import pickle
 import typing as ty
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from gi.repository import GdkPixbuf, Gio, GLib
 
@@ -10,7 +11,7 @@ from kupfer import puid
 from kupfer.obj.base import KupferObject
 from kupfer.support import conspickle, pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 KUPFER_COMMAND_SHEBANG = b"#!/usr/bin/env kupfer-exec\n"

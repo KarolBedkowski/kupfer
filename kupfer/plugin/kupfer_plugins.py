@@ -6,8 +6,8 @@ __author__ = "Ulrik Sverdrup <ulrik.sverdrup@gmail.com>"
 
 import importlib.util
 import os
-import typing as ty
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 # Since this is a core plugin we break some rules
 # These modules are normally out of bounds for plugins
@@ -15,7 +15,7 @@ from kupfer.core import plugins, settings
 from kupfer.obj import Action, FileLeaf, Leaf, Source, TextLeaf
 from kupfer.ui import preferences
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

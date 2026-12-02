@@ -10,13 +10,14 @@ import math
 import textwrap
 import typing as ty
 from contextlib import suppress
+from typing import TYPE_CHECKING
 
 from kupfer import launch, version
 from kupfer.obj import Action, TextLeaf
 from kupfer.support import pretty
 from kupfer.ui import uiutils
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

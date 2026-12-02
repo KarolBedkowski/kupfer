@@ -19,6 +19,7 @@ import os
 import time
 import typing as ty
 import xml.sax.saxutils
+from typing import TYPE_CHECKING
 
 import dbus
 from gi.repository import GLib
@@ -36,7 +37,7 @@ from kupfer.obj import (
 from kupfer.obj.apps import ApplicationSource
 from kupfer.support import pretty, textutils, weaklib
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

@@ -5,6 +5,7 @@ __version__ = "2017.1"
 __author__ = "US"
 
 import typing as ty
+from typing import TYPE_CHECKING
 
 import dbus
 
@@ -12,7 +13,7 @@ from kupfer import plugin_support
 from kupfer.obj import OperationError, RunnableLeaf, Source
 from kupfer.support import weaklib
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 plugin_support.check_dbus_connection()

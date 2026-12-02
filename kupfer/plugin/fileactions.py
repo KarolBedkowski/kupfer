@@ -12,6 +12,7 @@ import typing as ty
 # since "path" is a very generic name, you often forget..
 from os import path as os_path
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from gi.repository import Gio, GLib
 
@@ -20,7 +21,7 @@ from kupfer.core import settings
 from kupfer.obj import Action, FileLeaf, OperationError, TextLeaf, TextSource
 from kupfer.support import pretty, task
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

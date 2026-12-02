@@ -4,12 +4,13 @@ import sys
 import threading
 import time
 import typing as ty
+from typing import TYPE_CHECKING
 
 from gi.repository import GLib
 
 from kupfer.support import pretty, scheduler
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from kupfer.support.types import ExecInfo
 
 __all__ = ("Task", "TaskRunner", "ThreadTask")

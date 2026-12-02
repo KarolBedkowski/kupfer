@@ -12,6 +12,7 @@ import functools
 import typing as ty
 from os import path
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from gi.repository import Gio, Gtk
 from xdg import BaseDirectory
@@ -20,7 +21,7 @@ from kupfer import icons, launch, plugin_support
 from kupfer.obj import Action, AppLeaf, FileLeaf, Source, SourceLeaf, UrlLeaf
 from kupfer.support import datatools, weaklib
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

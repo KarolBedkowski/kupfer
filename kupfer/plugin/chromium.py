@@ -7,6 +7,7 @@ __version__ = ""
 __author__ = "Francesco Marella <francesco.marella@gmail.com>"
 
 import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer import config, plugin_support
 from kupfer.obj import Source, UrlLeaf
@@ -14,7 +15,7 @@ from kupfer.obj.apps import AppLeafContentMixin
 from kupfer.obj.helplib import FileMonitorToken, FilesystemWatchMixin
 from kupfer.plugin import chromium_support
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

@@ -10,6 +10,7 @@ from collections import defaultdict
 from contextlib import suppress
 from enum import IntEnum
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from gi.repository import GLib, GObject
 
@@ -44,7 +45,7 @@ from kupfer.obj.base import (
 from kupfer.obj.filesrc import DirectorySource, FileSource
 from kupfer.support import pretty, scheduler
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from kupfer.core.search import Rankable
     from kupfer.support.types import ExecInfo
     from kupfer.ui.uievents import GUIEnvironmentContext

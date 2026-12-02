@@ -18,15 +18,15 @@ __author__ = (
 )
 
 import subprocess
-import typing as ty
 import urllib.parse
+from typing import TYPE_CHECKING
 
 from kupfer import icons, launch, plugin_support, support
 from kupfer.obj import Action, Leaf, Source, TextLeaf
 from kupfer.support import kupferstring, task
 from kupfer.ui import uiutils
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 __kupfer_settings__ = plugin_support.PluginSettings(

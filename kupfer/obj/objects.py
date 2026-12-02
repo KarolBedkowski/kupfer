@@ -10,13 +10,14 @@ from __future__ import annotations
 
 import typing as ty
 import zlib
+from typing import TYPE_CHECKING
 
 from kupfer import icons
 from kupfer.obj import actions
 from kupfer.obj.base import Action, Leaf, Source
 from kupfer.obj.representation import TextRepresentation
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
     from gettext import ngettext
 

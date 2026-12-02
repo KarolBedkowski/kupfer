@@ -17,7 +17,7 @@ __version__ = ""
 __author__ = "Ulrik Sverdrup <ulrik.sverdrup@gmail.com>"
 
 import os
-import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer import icons, launch
 from kupfer.obj import (
@@ -30,7 +30,7 @@ from kupfer.obj import (
 )
 from kupfer.support import kupferstring, pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

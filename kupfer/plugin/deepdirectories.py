@@ -14,6 +14,7 @@ __author__ = "Karol Będkowski <karol.bedkowski@gmail.com>"
 
 import os
 import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer import plugin_support
 from kupfer.obj import apps, files
@@ -21,7 +22,7 @@ from kupfer.obj.base import Leaf, Source
 from kupfer.obj.filesrc import construct_file_leaf
 from kupfer.support import fileutils
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 __kupfer_settings__ = plugin_support.PluginSettings(

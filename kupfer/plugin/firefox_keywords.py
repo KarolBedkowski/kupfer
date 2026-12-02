@@ -8,7 +8,7 @@ __description__ = _("Search the web with Firefox keywords")
 __version__ = "2020.1"
 __author__ = ""
 
-import typing as ty
+from typing import TYPE_CHECKING
 from urllib.parse import quote, urlparse
 
 from kupfer import launch, plugin_support
@@ -28,7 +28,7 @@ from kupfer.plugin._firefox_support import (
     query_database,
 )
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

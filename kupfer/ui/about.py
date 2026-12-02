@@ -7,12 +7,13 @@ About dialog.
 from __future__ import annotations
 
 import typing as ty
+from typing import TYPE_CHECKING
 
 from gi.repository import Gtk
 
 from kupfer import version
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from kupfer.ui.uievents import GUIEnvironmentContext
 
 

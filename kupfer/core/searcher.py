@@ -3,13 +3,14 @@ from __future__ import annotations
 import itertools
 import operator
 import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer.core import search
 from kupfer.core.search import Rankable
 from kupfer.support import pretty
 from kupfer.support.itertools import peekfirst, unique_iterator
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from kupfer.obj.base import Action, Leaf, Source, TextSource
 
 __all__ = ("Searcher",)

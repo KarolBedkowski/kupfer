@@ -16,13 +16,14 @@ import typing as ty
 # since "path" is a very generic name, you often forget..
 from os import path as os_path
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from kupfer import launch, plugin_support, runtimehelper
 from kupfer.obj import Action, FileLeaf, Leaf, OperationError
 from kupfer.obj.special import CommandNotAvailableLeaf
 from kupfer.support import fileutils
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
     from kupfer.core import commandexec

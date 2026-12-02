@@ -12,6 +12,7 @@ import typing as ty
 import weakref
 from collections import defaultdict
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from kupfer import config
 from kupfer.core import pluginload, plugins
@@ -19,7 +20,7 @@ from kupfer.obj import Action, AnySource, Leaf, Source, TextSource
 from kupfer.obj.sources import MultiSource, SourcesSource
 from kupfer.support import conspickle, pretty, scheduler
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from kupfer.obj.base import ActionGenerator
 
 __all__ = (

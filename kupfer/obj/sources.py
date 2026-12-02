@@ -9,12 +9,13 @@ see the main program file, and COPYING for details.
 from __future__ import annotations
 
 import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer.obj.base import Leaf, Source
 from kupfer.obj.objects import SourceLeaf
 from kupfer.support import itertools
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 __all__ = (

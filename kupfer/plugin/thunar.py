@@ -13,8 +13,8 @@ __version__ = ""
 __author__ = "Ulrik Sverdrup <ulrik.sverdrup@gmail.com>"
 
 import os
-import typing as ty
 from contextlib import suppress
+from typing import TYPE_CHECKING
 
 import dbus
 
@@ -31,7 +31,7 @@ from kupfer.obj.apps import AppLeafContentMixin
 from kupfer.obj.exceptions import InvalidDataError, NoMultiError
 from kupfer.support import pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 plugin_support.check_dbus_connection()

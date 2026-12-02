@@ -14,7 +14,8 @@ __description__ = _("Control libvirt guest domains.")
 __version__ = "0.1"
 __author__ = "Karol Będkowski <karol.bedkowski@gmail.com>"
 
-import typing as ty
+
+from typing import TYPE_CHECKING
 
 import libvirt
 
@@ -23,7 +24,7 @@ from kupfer.obj import Action, Leaf, Source
 from kupfer.obj.apps import AppLeafContentMixin
 from kupfer.support import pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

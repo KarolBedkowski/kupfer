@@ -9,8 +9,9 @@ see the main program file, and COPYING for details.
 from __future__ import annotations
 
 import typing as ty
+from typing import TYPE_CHECKING
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from kupfer.obj import Leaf
 
 __all__ = ("get_leaf_members", "is_multiple_leaf")

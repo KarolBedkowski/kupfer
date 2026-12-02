@@ -11,8 +11,8 @@ __author__ = "KB"
 import os
 import shutil
 import tempfile
-import typing as ty
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from gi.repository import Gdk, Gtk
 
@@ -20,7 +20,7 @@ from kupfer import icons, launch, plugin_support, runtimehelper
 from kupfer.obj import FileLeaf, OperationError, RunnableLeaf, Source
 from kupfer.obj.special import CommandNotAvailableLeaf
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 __kupfer_settings__ = plugin_support.PluginSettings(

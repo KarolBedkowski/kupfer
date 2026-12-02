@@ -9,13 +9,13 @@ __description__ = _("Search the web securely with DuckDuckGo")
 __version__ = "1.0"
 __author__ = "Isaac Aggrey <isaac.aggrey@gmail.com>"
 
-import typing as ty
 import urllib.parse
+from typing import TYPE_CHECKING
 
 from kupfer import launch
 from kupfer.obj import Action, TextLeaf
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

@@ -7,10 +7,10 @@ __description__ = _("Recent clipboards and clipboard proxy objects")
 __version__ = "2023-03-22"
 __author__ = "Ulrik Sverdrup <ulrik.sverdrup@gmail.com>"
 
-import typing as ty
 from collections import deque
 from contextlib import suppress
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from gi.repository import Gdk, Gio, Gtk
 
@@ -27,7 +27,7 @@ from kupfer.obj import (
 from kupfer.obj.compose import MultipleLeaf
 from kupfer.support import validators
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
     from gettext import ngettext
 

@@ -12,6 +12,7 @@ import os
 import typing as ty
 from contextlib import suppress
 from os import path
+from typing import TYPE_CHECKING
 
 from gi.repository import Gio, GLib
 
@@ -22,7 +23,7 @@ from kupfer.obj.exceptions import InvalidDataError
 from kupfer.obj.helplib import FilesystemWatchMixin
 from kupfer.support import fileutils
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 __all__ = (

@@ -2,14 +2,14 @@
 Common objects for session_* plugins.
 """
 
-import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer import launch
 from kupfer.obj import RunnableLeaf, Source
 from kupfer.support import pretty
 from kupfer.ui import uiutils
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 __version__ = "2009-12-05"

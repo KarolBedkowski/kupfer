@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import typing as ty
+from typing import TYPE_CHECKING
 
 # NOTE: TextRepresentation moved into obj.representation
 # pylint: disable=unused-import
@@ -9,7 +10,7 @@ from kupfer.obj.representation import (
     UriListRepresentation,
 )
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gi.repository import Gtk
 
     from kupfer.obj.base import KupferObject

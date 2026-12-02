@@ -20,15 +20,15 @@ __description__ = _("Action for text files")
 __version__ = "2017.1"
 __author__ = ""
 
-import typing as ty
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from gi.repository import Gdk, Gtk
 
 from kupfer.obj import Action, FileLeaf, TextLeaf, helplib
 from kupfer.support import fileutils, kupferstring, validators
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

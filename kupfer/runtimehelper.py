@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 import typing as ty
+from typing import TYPE_CHECKING
 
 from gi.repository import Gio
 
 from kupfer.obj import FileLeaf
 from kupfer.support import scheduler
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from kupfer.core.commandexec import ExecutionToken
 
 __all__ = ("AsyncFileResult", "register_async_file_result")

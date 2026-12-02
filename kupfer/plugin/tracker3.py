@@ -15,6 +15,7 @@ __version__ = "2023-04-30"
 __author__ = "KB"
 
 import typing as ty
+from typing import TYPE_CHECKING
 
 import gi
 
@@ -36,7 +37,7 @@ from kupfer.obj import (
     TextSource,
 )
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

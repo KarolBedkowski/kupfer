@@ -1,11 +1,11 @@
-import typing as ty
+from typing import TYPE_CHECKING
 
 from gi.repository import Gio
 
 from kupfer import icons, plugin_support
 from kupfer.support import desktop_parse
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

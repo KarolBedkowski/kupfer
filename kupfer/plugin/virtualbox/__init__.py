@@ -7,8 +7,8 @@ __description__ = _(
 __version__ = "0.4"
 __author__ = "Karol Będkowski <karol.bedkowski@gmail.com>"
 
-import typing as ty
 from contextlib import suppress
+from typing import TYPE_CHECKING
 
 from kupfer import plugin_support
 from kupfer.obj import Action, Leaf
@@ -17,7 +17,7 @@ from kupfer.plugin.virtualbox import constants as vbox_const
 from kupfer.plugin.virtualbox import ose_support
 from kupfer.support import pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 __kupfer_settings__ = plugin_support.PluginSettings(

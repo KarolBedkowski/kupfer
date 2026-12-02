@@ -25,13 +25,13 @@ For help visit https://faq.whatsapp.com/general/chats/how-to-use-click-to-chat/
 __version__ = "1.0"
 __author__ = "Leonardo Masuero <leom255255@gmail.com>"
 
-import typing as ty
 from contextlib import suppress
+from typing import TYPE_CHECKING
 
 from kupfer import launch
 from kupfer.obj import Action, TextLeaf
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

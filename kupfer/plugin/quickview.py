@@ -5,14 +5,14 @@ __version__ = ""
 __author__ = ""
 
 import shutil
-import typing as ty
+from typing import TYPE_CHECKING
 
 from gi.repository import Gdk, GdkPixbuf, GLib, Gtk
 
 from kupfer import launch
 from kupfer.obj import Action, FileLeaf, OperationError
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

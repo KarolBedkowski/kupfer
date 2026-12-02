@@ -3,12 +3,13 @@ from __future__ import annotations
 import typing as ty
 import urllib.parse
 from contextlib import suppress
+from typing import TYPE_CHECKING
 from urllib.parse import urlparse as _urlparse
 from urllib.parse import urlunparse as _urlunparse
 
 from kupfer.support import pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from kupfer.obj.base import Leaf, Source
 
 __all__ = ("QFURL_SCHEME", "Qfurl", "QfurlError")

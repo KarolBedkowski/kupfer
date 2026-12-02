@@ -11,13 +11,14 @@ __author__ = "KB"
 
 
 import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer import icons
 from kupfer.core import settings, sources
 from kupfer.obj import Source
 from kupfer.obj.objects import ActionLeaf
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

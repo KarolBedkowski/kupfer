@@ -12,6 +12,7 @@ __author__ = (
 __version__ = "2017.1"
 
 import typing as ty
+from typing import TYPE_CHECKING
 
 import dbus
 
@@ -23,7 +24,7 @@ from kupfer.obj.grouping import ToplevelGroupingSource
 from kupfer.support import pretty, scheduler, weaklib
 from kupfer.support.validators import is_valid_email
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
     from gettext import ngettext
 

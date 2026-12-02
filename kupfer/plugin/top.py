@@ -8,13 +8,13 @@ import operator
 import os
 import signal
 import subprocess
-import typing as ty
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from kupfer import plugin_support
 from kupfer.obj import Action, Leaf, Source
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

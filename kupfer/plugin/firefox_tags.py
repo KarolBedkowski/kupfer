@@ -5,7 +5,7 @@ __version__ = "2021-09-05"
 __author__ = "Karol Będkowski"
 
 import itertools
-import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer import plugin_support
 from kupfer.obj import Leaf, Source, UrlLeaf
@@ -16,7 +16,7 @@ from kupfer.plugin._firefox_support import (
     query_database,
 )
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

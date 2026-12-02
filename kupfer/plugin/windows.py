@@ -4,7 +4,7 @@ __description__ = _("All windows on all workspaces")
 __version__ = "2020-04-14"
 __author__ = ""
 
-import typing as ty
+from typing import TYPE_CHECKING
 
 # pylint: disable=no-name-in-module
 from gi.repository import Wnck
@@ -13,7 +13,7 @@ from kupfer import environment
 from kupfer.obj import Action, Leaf, Source
 from kupfer.support import pretty, system, weaklib
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
     from gettext import ngettext
 

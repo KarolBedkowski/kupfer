@@ -5,6 +5,7 @@ import os
 import typing as ty
 from contextlib import suppress
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import gi
 from gi.repository import Gdk, Gio, GLib, GObject, Gtk, Pango
@@ -19,7 +20,7 @@ from kupfer.ui import _widgets as widgets
 from kupfer.ui import accelerators, getkey_dialog, keybindings, kupferhelp
 from kupfer.ui.credentials_dialog import ask_user_credentials
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
     from kupfer.ui.uievents import GUIEnvironmentContext

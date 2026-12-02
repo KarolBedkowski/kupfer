@@ -4,6 +4,7 @@ from __future__ import annotations
 import enum
 import itertools
 import typing as ty
+from typing import TYPE_CHECKING
 
 from gi.repository import Gdk, GdkPixbuf, GLib, GObject, Gtk
 
@@ -15,7 +16,7 @@ from kupfer.obj import Action, AnySource, KupferObject, Leaf
 from kupfer.support import pretty
 from kupfer.ui._support import escape_markup_str, text_direction_is_ltr
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
     from kupfer.core.search import Rankable

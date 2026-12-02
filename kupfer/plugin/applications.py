@@ -16,6 +16,7 @@ __author__ = ""
 
 import typing as ty
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from gi.repository import Gio
 
@@ -24,7 +25,7 @@ from kupfer.obj import Action, AppLeaf, FileLeaf, Leaf, Source, UrlLeaf
 from kupfer.obj.helplib import FilesystemWatchMixin
 from kupfer.support import weaklib
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

@@ -7,12 +7,12 @@ The plugin adds another terminal alternative (select it on the main page)."""
 __version__ = ""
 __author__ = "Ulrik Sverdrup"
 
-import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer import plugin_support, support
 from kupfer.support import fileutils
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 __kupfer_settings__ = plugin_support.PluginSettings(

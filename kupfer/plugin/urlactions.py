@@ -14,12 +14,13 @@ import typing as ty
 import urllib.error
 import urllib.parse
 import urllib.request
+from typing import TYPE_CHECKING
 
 from kupfer import launch
 from kupfer.obj import Action, FileLeaf, UrlLeaf
 from kupfer.support import fileutils, task
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     import http.client
     from gettext import gettext as _
 

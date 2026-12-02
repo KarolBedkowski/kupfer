@@ -10,6 +10,7 @@ import os
 import re
 import traceback
 import typing as ty
+from typing import TYPE_CHECKING
 
 from gi.repository import Gio, GLib, Gtk
 
@@ -17,7 +18,7 @@ from kupfer import icons, launch, plugin_support
 from kupfer.core import plugins, settings
 from kupfer.obj import KupferObject, Source
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
     from kupfer.support import types as kty

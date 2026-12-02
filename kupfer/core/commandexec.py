@@ -40,6 +40,7 @@ import sys
 import typing as ty
 from enum import IntEnum
 from functools import partial
+from typing import TYPE_CHECKING
 
 from gi.repository import GObject
 
@@ -57,7 +58,7 @@ from kupfer.obj.sources import MultiSource
 from kupfer.support import pretty, task
 from kupfer.ui import uiutils
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
     from kupfer.support.types import ExecInfo

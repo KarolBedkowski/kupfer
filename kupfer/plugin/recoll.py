@@ -9,8 +9,8 @@ __author__ = "KB"
 import base64
 import shutil
 import subprocess
-import typing as ty
 from contextlib import suppress
+from typing import TYPE_CHECKING
 
 from gi.repository import Gio
 
@@ -18,7 +18,7 @@ from kupfer import launch, plugin_support
 from kupfer.obj import Action, FileLeaf, OperationError, Source, TextLeaf
 from kupfer.obj.special import CommandNotAvailableLeaf
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 plugin_support.check_command_available("recoll")

@@ -11,12 +11,13 @@ for specific slots to be filled.
 from __future__ import annotations
 
 import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer import icons
 from kupfer.obj.grouping import GroupingLeaf, Slots
 from kupfer.support import validators
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
     from gi.repository import GdkPixbuf

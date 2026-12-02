@@ -9,6 +9,7 @@ __author__ = "Ulrik Sverdrup <ulrik.sverdrup@gmail.com>"
 
 import typing as ty
 import weakref
+from typing import TYPE_CHECKING
 
 from kupfer import puid
 
@@ -16,7 +17,7 @@ from kupfer import puid
 from kupfer.core import learn
 from kupfer.obj import Action, Leaf, Source, SourceLeaf
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

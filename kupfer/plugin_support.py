@@ -3,13 +3,14 @@ from __future__ import annotations
 import shutil
 import typing as ty
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 from gi.repository import GObject
 
 from kupfer.core import plugins, settings
 from kupfer.support import fileutils, pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
     from gettext import ngettext
 

@@ -10,8 +10,8 @@ __author__ = "Thomas Renard <cybaer42@web.de>, KB"
 
 import io
 import tempfile
-import typing as ty
 from contextlib import closing
+from typing import TYPE_CHECKING
 
 import qrcode
 from gi.repository import GdkPixbuf, Gtk
@@ -20,7 +20,7 @@ from kupfer import plugin_support
 from kupfer.obj import Action, FileLeaf, Leaf, TextLeaf
 from kupfer.ui import uiutils
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 if not hasattr(qrcode, "QRCode"):

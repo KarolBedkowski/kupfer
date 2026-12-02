@@ -8,8 +8,8 @@ __description__ = "Core actions and items"
 __version__ = ""
 __author__ = "Ulrik Sverdrup <ulrik.sverdrup@gmail.com>"
 
-import typing as ty
 from contextlib import suppress
+from typing import TYPE_CHECKING
 
 from gi.repository import Gdk, Gtk
 
@@ -22,7 +22,7 @@ from kupfer.obj.sources import MultiSource
 from kupfer.plugin.core import commands, contents, internal, text
 from kupfer.support import pretty, task
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

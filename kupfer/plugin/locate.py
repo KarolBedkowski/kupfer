@@ -7,6 +7,7 @@ __author__ = "Ulrik Sverdrup <ulrik.sverdrup@gmail.com>"
 import shutil
 import subprocess
 import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer import icons, plugin_support
 from kupfer.obj import Action, Leaf, Source, TextLeaf
@@ -14,7 +15,7 @@ from kupfer.obj.filesrc import construct_file_leaf
 from kupfer.obj.special import CommandNotAvailableLeaf
 from kupfer.support import kupferstring
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 __kupfer_settings__ = plugin_support.PluginSettings(

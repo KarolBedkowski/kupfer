@@ -14,6 +14,7 @@ import time
 import typing as ty
 import weakref
 from collections import defaultdict
+from typing import TYPE_CHECKING
 
 from gi.repository import Gdk, Gtk
 
@@ -21,7 +22,7 @@ from kupfer.obj.base import Action, Leaf, Source
 from kupfer.support import itertools as kitertools
 from kupfer.support import kupferstring
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
     from kupfer.core import commandexec

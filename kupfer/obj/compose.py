@@ -9,13 +9,14 @@ see the main program file, and COPYING for details.
 from __future__ import annotations
 
 import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer import icons, puid
 from kupfer.obj import actions, exceptions, objects
 from kupfer.obj.base import Action, Leaf, Source
 from kupfer.support import itertools, pretty, scheduler, textutils
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
     from gettext import ngettext
 

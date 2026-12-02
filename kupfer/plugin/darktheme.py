@@ -3,14 +3,15 @@ __description__ = ""
 __version__ = "2017.1"
 __author__ = ""
 
-import typing as ty
+
+from typing import TYPE_CHECKING
 
 from gi.repository import Gtk
 
 from kupfer import plugin_support
 from kupfer.support import pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 __kupfer_settings__ = plugin_support.PluginSettings(

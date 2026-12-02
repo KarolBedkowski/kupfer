@@ -93,13 +93,6 @@ try:
         install_import_hook("kupfer")
         print("WARN! typeguard hook installed")
 
-        import typing
-
-        typing.TYPE_CHECKING = True  # type: ignore
-
-        import typeguard._checkers as checkers
-
-        checkers.check_protocol = None  # agronholm/typeguard#465
 except ImportError as err:
     print(err)
 

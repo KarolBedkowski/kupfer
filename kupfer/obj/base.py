@@ -10,11 +10,12 @@ from __future__ import annotations
 
 import time
 import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer import icons
 from kupfer.support import itertools, kupferstring, pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
     from gi.repository import GdkPixbuf

@@ -12,6 +12,7 @@ from __future__ import annotations
 import math
 import textwrap
 import typing as ty
+from typing import TYPE_CHECKING
 
 from gi.repository import Gdk, Gtk, Pango
 
@@ -19,7 +20,7 @@ from kupfer import config, version
 from kupfer.support import pretty
 from kupfer.ui import uievents
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
     from kupfer.core import commandexec

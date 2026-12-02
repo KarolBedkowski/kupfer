@@ -13,6 +13,7 @@ __author__ = "Karol Będkowski <karol.bedkowski@gmail.com>"
 
 import time
 import typing as ty
+from typing import TYPE_CHECKING
 
 import dbus
 
@@ -21,7 +22,7 @@ from kupfer.obj import Action, Leaf, NotAvailableError, Source
 from kupfer.support import pretty, weaklib
 from kupfer.ui import uiutils
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 plugin_support.check_dbus_connection()

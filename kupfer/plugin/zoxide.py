@@ -15,13 +15,14 @@ __author__ = "Karol Będkowski <karol.bedkowski@gmail.com>"
 import os.path
 import subprocess
 import typing as ty
+from typing import TYPE_CHECKING
 
 from kupfer import config, icons, plugin_support
 from kupfer.core.datactrl import DataController
 from kupfer.obj import Action, FileLeaf, Leaf, Source, fileactions
 from kupfer.obj.helplib import FilesystemWatchMixin
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 

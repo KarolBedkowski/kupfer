@@ -4,8 +4,9 @@ import sys
 import traceback
 import typing as ty
 from time import time as timestamp
+from typing import TYPE_CHECKING
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from kupfer.support.types import ExecInfo
 
 __all__ = (

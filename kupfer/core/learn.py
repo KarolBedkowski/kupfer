@@ -7,11 +7,12 @@ import typing as ty
 from collections import defaultdict
 from contextlib import suppress
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from kupfer import config
 from kupfer.support import conspickle, pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from kupfer.obj.base import Action, KupferObject, Leaf
 
 __all__ = (

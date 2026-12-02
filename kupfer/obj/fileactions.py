@@ -11,6 +11,7 @@ from __future__ import annotations
 import os
 import typing as ty
 from collections import defaultdict
+from typing import TYPE_CHECKING
 
 from gi.repository import Gio, GLib
 
@@ -20,7 +21,7 @@ from kupfer.obj.base import Action, Leaf
 from kupfer.obj.exceptions import NoDefaultApplicationError
 from kupfer.support import pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
     from kupfer.core import commandexec

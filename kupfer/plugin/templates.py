@@ -8,8 +8,8 @@ __version__ = ""
 __author__ = "Ulrik Sverdrup <ulrik.sverdrup@gmail.com>"
 
 import os
-import typing as ty
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from gi.repository import Gio, GLib
 
@@ -18,7 +18,7 @@ from kupfer.obj import Action, FileLeaf, Leaf, Source, helplib
 from kupfer.obj.helplib import FilesystemWatchMixin
 from kupfer.support import fileutils, pretty
 
-if ty.TYPE_CHECKING:
+if TYPE_CHECKING:
     from gettext import gettext as _
 
 DEFAULT_TMPL_DIR = "~/Templates"
