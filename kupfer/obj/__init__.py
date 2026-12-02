@@ -27,7 +27,6 @@ __all__ = (
     "AppLeaf",
     "Execute",
     "FileLeaf",
-    "FileLeaf",
     "KupferObject",
     "Leaf",
     "NotAvailableError",
