@@ -59,19 +59,21 @@ def get_dest_name(response: http.client.HTTPResponse) -> str:
 
 class DownloadTask(task.ThreadTask):
     def __init__(
-        self, uri, destdir=None, tempfile=False, finish_callback=None
+        self,
+        uri: str,
+        destdir: str | None = None,
+        finish_callback: ty.Callable[[ty.Optional[str]], None] | None = None,
     ):
         super().__init__()
         self.uri = uri
         self.download_finish_callback = finish_callback
         self.destdir = destdir
-        self.use_tempfile = tempfile
-        self.destpath = None
+        self.destpath: str | None = None
 
     def _get_dst_file(
         self, destname: str
     ) -> tuple[ty.BinaryIO | None, str | None]:
-        if self.use_tempfile:
+        if not self.destdir:
             return fileutils.get_safe_tempfile()
 
         return fileutils.get_destfile_in_directory(self.destdir, destname)
@@ -118,7 +120,7 @@ class DownloadAndOpen(Action):
             ctx.register_late_result(FileLeaf(filename), show=False)
 
         uri = leaf.object
-        return DownloadTask(uri, None, True, finish_action)
+        return DownloadTask(uri, None, finish_action)
 
     def item_types(self):
         yield UrlLeaf
@@ -145,7 +147,7 @@ class DownloadTo(Action):
             ctx.register_late_result(FileLeaf(filename))
 
         uri = leaf.object
-        return DownloadTask(uri, iobj.object, False, finish_action)
+        return DownloadTask(uri, iobj.object, finish_action)
 
     def item_types(self):
         yield UrlLeaf
