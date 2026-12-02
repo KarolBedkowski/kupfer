@@ -99,6 +99,7 @@ class Open(Action):
             app = appmap[id_]
             launch.launch_application(
                 app,
+                files=[],
                 paths=[L.object for L in leaves],
                 activate=False,
                 screen=ctx and ctx.environment.get_screen(),
