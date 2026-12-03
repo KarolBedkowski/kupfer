@@ -12,7 +12,7 @@ __version__ = "2023.1"
 __author__ = "Karol Będkowski"
 
 import base64
-import datetime
+import datetime as dt
 import json
 import secrets
 import string
@@ -119,7 +119,7 @@ def _str_to_unix_ts(inp: str) -> str:
     elif ts > 9999999999.0:  # noqa: PLR2004
         ts /= 1000.0
 
-    return str(datetime.datetime.fromtimestamp(ts))
+    return str(dt.datetime.fromtimestamp(ts))
 
 
 def _uncamellcase(text: str) -> str:
@@ -401,15 +401,15 @@ class Generators(Source):
 
         yield _GeneratorLeaf(
             _("Current time in ISO8601 format"),
-            datetime.datetime.now().isoformat,
+            dt.datetime.now().isoformat,
         )
         yield _GeneratorLeaf(
             _("Current time as Unix timestamp"),
-            lambda: str(int(datetime.datetime.now().timestamp())),
+            lambda: str(int(dt.datetime.now().timestamp())),
         )
         yield _GeneratorLeaf(
             _("Current time as timestamp"),
-            lambda: str(int(datetime.datetime.now().timestamp() * 1000)),
+            lambda: str(int(dt.datetime.now().timestamp() * 1000)),
         )
 
     def provides(self):

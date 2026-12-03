@@ -936,12 +936,13 @@ class PreferencesWindowController(pretty.OutputMixin):
                 )
                 box.attach(wid, 1, row, 1, 1)
 
-            elif issubclass(typ, list):
-                if wid := _make_plugin_sett_widget_list(
+            elif issubclass(typ, list) and (
+                wid := _make_plugin_sett_widget_list(
                     plugin_id, setting, plugin_settings
-                ):
-                    multiline = True
-                    box.attach(wid, 1, row, 1, 1)
+                )
+            ):
+                multiline = True
+                box.attach(wid, 1, row, 1, 1)
 
             assert wid
             wid.set_tooltip_text(tooltip)

@@ -11,7 +11,7 @@ __description__ = _("Manage tmux and tmuxp sessions")
 __version__ = "2023.1"
 __author__ = "Karol Będkowski"
 
-import datetime
+import datetime as dt
 import os
 import subprocess
 import typing as ty
@@ -40,7 +40,7 @@ class TmuxSession(Leaf):
     ) -> None:
         super().__init__(sid, name)
         self._attached = attached != "0"
-        self._created = datetime.datetime.fromtimestamp(int(created))
+        self._created = dt.datetime.fromtimestamp(int(created))
 
     def get_actions(self):
         yield Attach()
