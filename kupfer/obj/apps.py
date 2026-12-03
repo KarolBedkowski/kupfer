@@ -54,15 +54,11 @@ class AppLeafContentMixin:
 
     _cached_leaf_repr: AppLeaf | None
 
-    @classmethod
-    def get_leaf_repr(cls) -> AppLeaf | None:
-        if not hasattr(cls, "_cached_leaf_repr"):
-            cls._cached_leaf_repr = cls.__get_leaf_repr()
-
-        return cls._cached_leaf_repr
+    def get_leaf_repr(self) -> AppLeaf | None:
+        return self.__get_leaf_repr()
 
     @classmethod
-    def __get_appleaf_id_iter(cls) -> ty.Iterator[str]:
+    def __get_appleaf_id_iter(cls) -> ty.Generator[str]:
         assert hasattr(cls, "appleaf_content_id")
         if isinstance(cls.appleaf_content_id, str):
             yield cls.appleaf_content_id
@@ -73,11 +69,19 @@ class AppLeafContentMixin:
 
     @classmethod
     def __get_leaf_repr(cls) -> AppLeaf | None:
+        if hasattr(cls, "_cached_leaf_repr"):
+            return cls._cached_leaf_repr
+
+        leaf = None
+
         for appleaf_id in cls.__get_appleaf_id_iter():
             with suppress(InvalidDataError):
-                return AppLeaf(app_id=appleaf_id)
+                leaf = AppLeaf(app_id=appleaf_id)
+                break
 
-        return None
+        cls._cached_leaf_repr = leaf
+
+        return leaf
 
     @classmethod
     def decorates_type(cls) -> ty.Type[Leaf]:
@@ -85,7 +89,7 @@ class AppLeafContentMixin:
 
     @classmethod
     def decorate_item(cls, leaf: Leaf) -> AppLeafContentMixin | None:
-        if leaf == cls.get_leaf_repr():
+        if leaf == cls.__get_leaf_repr():
             return cls()
 
         return None
