@@ -25,7 +25,7 @@ from typing import TYPE_CHECKING
 
 from kupfer.obj import FileLeaf, Leaf, Source
 from kupfer.obj.filesrc import DirectorySource
-from kupfer.support import pretty, scheduler, types
+from kupfer.support import pretty, scheduler
 
 if TYPE_CHECKING:
     from gettext import gettext as _
@@ -128,10 +128,16 @@ class ArchiveContent(Source):
             return
 
         def clean_up_error_handler(
-            func: ty.Callable[..., object], path: str, exc_info: types.ExecInfo
+            func: ty.Callable[..., object],
+            path: str,
+            exc_info: BaseException | None,
         ) -> object:
-            pretty.print_error(__name__, f"Error in {func} deleting {path}:")
-            pretty.print_error(__name__, exc_info)
+            if exc_info:
+                pretty.print_error(
+                    __name__, f"Error in {func} deleting {path}:"
+                )
+                pretty.print_error(__name__, exc_info)
+
             return None
 
         pretty.print_info(__name__, "Removing extracted archives..")
@@ -140,7 +146,7 @@ class ArchiveContent(Source):
                 __name__, "Removing", os.path.basename(filetree)
             )
             # TODO: deprecated: onerror since 3.12
-            shutil.rmtree(filetree, onerror=clean_up_error_handler)
+            shutil.rmtree(filetree, onexc=clean_up_error_handler)
 
         cls.unarchived_files = []
 
