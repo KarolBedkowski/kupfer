@@ -1,7 +1,7 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # encoding: latin-1
 # Thomas Nagy, 2005-2018
-#
+# SPDX-License-Identifier: BSD-3-Clause
 """
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions
@@ -32,7 +32,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 import os, sys, inspect
 
-VERSION="2.0.25"
+VERSION="2.1.9"
 REVISION="x"
 GIT="x"
 INSTALL="x"
@@ -100,7 +100,11 @@ def unpack_wafdir(dir, src):
 			err("Waf cannot be unpacked, check that bzip2 support is present")
 
 	try:
-		for x in t: t.extract(x)
+		for x in t:
+			if hasattr(tarfile, 'data_filter'):
+				t.extract(x, filter='data')
+			else:
+				t.extract(x)
 	finally:
 		t.close()
 
